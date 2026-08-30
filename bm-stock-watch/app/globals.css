@@ -1,0 +1,427 @@
+:root {
+  --bg: #f1ece1;
+  --surface: #fffdf9;
+  --ink: #2b2a28;
+  --muted: #8c8477;
+  --accent: #4c6b8a;
+  --accent-ink: #f1ece1;
+  --stamp: #b23a3a;
+  --line: #d9d0bd;
+  --ok: #4c7a5a;
+  --radius: 2px;
+  --font-display: "Arial Narrow", "Helvetica Neue Condensed", Impact, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+    monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px 64px;
+}
+
+/* ---- Header / signage ---- */
+.signboard {
+  border-bottom: 3px solid var(--ink);
+  padding: 28px 0 18px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.signboard h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(28px, 5vw, 44px);
+  margin: 0;
+  line-height: 1;
+}
+
+.signboard .sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.sync-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.sync-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  display: inline-block;
+}
+
+/* ---- Controls ---- */
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.search {
+  flex: 1;
+  min-width: 220px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 14px;
+}
+
+.toggle {
+  padding: 10px 14px;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.toggle[data-active="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.count-strip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---- Grid ---- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+/* ---- Hang-tag card (signature element) ---- */
+.tag {
+  position: relative;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 14px 14px 16px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tag:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(43, 42, 40, 0.08);
+}
+
+.tag .hole {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.tag .thumb {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--bg);
+  border-radius: var(--radius);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.tag .thumb.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+  padding: 8px;
+}
+
+.tag.sold-out .thumb {
+  filter: grayscale(1) opacity(0.55);
+}
+
+.tag .stamp {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-11deg);
+  border: 2.5px solid var(--stamp);
+  color: var(--stamp);
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: rgba(255, 253, 249, 0.86);
+  pointer-events: none;
+}
+
+.tag h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  line-height: 1.25;
+  min-height: 2.5em;
+}
+
+.tag .type {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.tag .prices {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-mono);
+  margin-bottom: 8px;
+}
+
+.tag .price-orig {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.tag .price-custom {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.tag .price-only {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tag .variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.vchip {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.vchip.out {
+  color: var(--muted);
+  text-decoration: line-through;
+  border-color: var(--line);
+  opacity: 0.6;
+}
+
+.tag a.view {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+}
+
+.empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+/* ---- Admin ---- */
+.admin-gate {
+  max-width: 360px;
+  margin: 90px auto;
+  padding: 28px;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.admin-gate h1 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 22px;
+  margin: 0 0 16px;
+}
+
+.admin-gate input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.admin-gate button,
+.btn {
+  width: 100%;
+  padding: 11px;
+  background: var(--ink);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 13px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono);
+}
+
+.admin-gate .err {
+  color: var(--stamp);
+  font-size: 12px;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--surface);
+}
+
+.admin-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border-bottom: 2px solid var(--ink);
+  padding: 8px 10px;
+}
+
+.admin-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px;
+  vertical-align: middle;
+}
+
+.admin-table img {
+  width: 40px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.admin-table input {
+  width: 110px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.admin-table .save-btn {
+  padding: 6px 10px;
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.admin-table .save-btn.saved {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: white;
+}
+
+.status-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.status-badge.in {
+  background: rgba(76, 122, 90, 0.12);
+  color: var(--ok);
+}
+
+.status-badge.out {
+  background: rgba(178, 58, 58, 0.1);
+  color: var(--stamp);
+}
